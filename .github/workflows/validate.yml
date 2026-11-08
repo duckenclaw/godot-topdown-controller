@@ -6,13 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: chickensoft-games/setup-godot@v2
-        with: { version: 4.3.0, use-dotnet: false }
+        with: { version: 4.7.2, use-dotnet: false }
       - name: Assemble temp project with dependency
         run: |
           mkdir -p _ci/addons/topdown_controller _ci/addons/components_kit
           rsync -a --exclude '.git' --exclude '_ci' ./ _ci/addons/topdown_controller/
           git clone --depth 1 https://github.com/duckenclaw/godot-components-kit _ci/addons/components_kit
-          printf '%s\n' 'config_version=5' '' '[application]' 'config/name="ci"' 'config/features=PackedStringArray("4.3", "GL Compatibility")' > _ci/project.godot
+          printf '%s\n' 'config_version=5' '' '[application]' 'config/name="ci"' 'config/features=PackedStringArray("4.7", "GL Compatibility")' > _ci/project.godot
           cat > _ci/check.gd <<'GD'
           extends SceneTree
           func _initialize() -> void:
